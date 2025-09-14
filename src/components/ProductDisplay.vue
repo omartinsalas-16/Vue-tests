@@ -19,7 +19,6 @@ const image = computed(()=>{
 })
 
 const shipping = computed(()=>{
-    console.log(props.usuarioPremium)
     if (props.usuarioPremium) {
         return 'Free'
     }
@@ -54,14 +53,23 @@ const inSale = computed(()=>{
   return onSale.value ? "is on sale" : "not on sale"
 })
 
+const emit = defineEmits(['updateCart', ['removeItem']])
+
+const addToCart = () => {
+    emit('updateCart', variants.value[index.value].id )
+}
+
+const removeFromCart = () => {
+    emit('removeItem', variants.value[index.value].id )
+}
 
 
 const variants = ref([
   { id: 2234, color: 'green', image: socksGreenImage, quantity: 20 },
-  { id: 2235, color: 'blue', image: socksBlueImage, quantity: 0},
+  { id: 2235, color: 'blue', image: socksBlueImage, quantity: 5},
 ])
 
-const addToCart = () => cart.value += 1
+
 
 const updateVariant = (x) =>{
   index.value = x
@@ -95,9 +103,18 @@ const updateVariant = (x) =>{
           class="button" 
           :class="{ disabledButton: !inStock }"
           :disabled="!inStock"
-          v-on:click="addToCart"
+          @click="addToCart"
         >
           Add to cart
+        </button>
+
+        <button
+          class="button" 
+          :class="{ disabledButton: !inStock }"
+          :disabled="!inStock"
+          @click="removeFromCart"
+        >
+          Remove from Cart
         </button>
       </div>
     </div>
