@@ -53,7 +53,7 @@ const inSale = computed(()=>{
   return onSale.value ? "is on sale" : "not on sale"
 })
 
-const emit = defineEmits(['updateCart', ['removeItem']])
+const emit = defineEmits(['updateCart', 'removeItem'])
 
 const addToCart = () => {
     emit('updateCart', variants.value[index.value].id )
